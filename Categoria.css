@@ -1,0 +1,63 @@
+
+/* Grilla con las portadas */
+.box-1 .offers-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Cada recuadro de manga */
+.box-1 .manga-card {
+  width: 220px;
+  box-sizing: border-box;
+  background-color: #222222;
+  border: 2px solid rgb(105, 105, 105);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* La imagen nunca es más grande que su recuadro */
+.box-1 .manga-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ---------- Celulares: dos portadas por fila ---------- */
+@media (max-width: 600px) {
+
+  .box-1 .offers-grid {
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .box-1 .manga-card {
+    width: calc(50% - 6px);
+    padding: 8px;
+  }
+
+  /* El título ocupa el espacio sobrante, así las portadas quedan alineadas */
+  .box-1 .manga-titulo {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+
+  .box-1 .manga-card img {
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+}

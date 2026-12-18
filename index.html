@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="icon" type="image/svg+xml" href="imagenes/descarga (2).png" >
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyManga</title>
+</head>
+
+<body>
+
+  <nav class="indice">
+    <a href="index.html">
+      <img src="imagenes/descarga (2).png" width="100">
+    </a>
+
+    <div class="nav-search">
+      <input type="text" id="searchInput" placeholder="Search manga...">
+      <button><img src="imagenes/search-3d-illustration-png.webp" width="30"></button>
+      <button type="button" id="btnCuenta" class="btn-cuenta" onclick="abrirAuth('login')">Log in</button>
+    </div>
+
+    <div class="nav-cart" title="Carrito" onclick="toggleCarrito()">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <!-- Mini Menú del Carrito -->
+  <div id="cartDropdown" class="cart-dropdown">
+    <div class="cart-dropdown-header">
+      <h3>Your Cart</h3>
+      <span class="cerrar-cart" onclick="toggleCarrito()">×</span>
+    </div>
+    <div id="cartItemsLista" class="cart-items-lista">
+      <p class="cart-vacio">Your cart is empty.</p>
+    </div>
+    <div id="cartFooter" class="cart-footer" style="display: none;">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotalPrecio">$0.00</span>
+      </div>
+      <button type="button" class="btn-carrito" onclick="finalizarCompra()">Finish Purchase</button>
+    </div>
+  </div>
+
+  <div class="categorias">
+    <a href="accion.html">
+      <h1>Action/Fights</h1>
+    </a>
+    <a href="misterio.html">
+      <h1>Mystery</h1>
+    </a>
+    <a href="aventura.html">
+      <h1>Adventure</h1>
+    </a>
+    <a href="deportes.html"> 
+      <h1>Sports</h1>
+    </a>
+    <a href="isekai.html">
+      <h1>Isekai</h1>
+    </a>
+    <a href="comedia.html">
+      <h1>Comedy</h1>
+    </a>
+    <a href="ciencia.html">
+      <h1>Science Fiction</h1>
+    </a>
+    <a href="fantasia.html">
+      <h1>Fantasy</h1>
+    </a>
+    <a href="drama.html">
+      <h1>Drama</h1>
+    </a>
+  </div>
+
+  <div class="box-1">
+    <h1>Last Volumes </h1><br>
+    <div class="carousel">
+      <button class="carousel-btn prev" onclick="moveCarousel(-2)">❮</button>
+      <div class="carousel-track-container">
+        <div class="carousel-track" id="carouselTrack">
+
+          <div class="manga-card">
+            <p class="manga-titulo">Dragon Ball</p>
+            <img src="imagenes/69c58b168a11f0-08800486.webp" alt="Dragon Ball Super" style="cursor: pointer;"
+              onclick="abrirModal('Dragon Ball', 'Akira Toriyama', '$9.99', 'Goku sets out on an epic quest to gather seven magical dragon balls while training to be the strongest.', this.src)">
+          </div>
+
+          <div class="manga-card">
+            <p class="manga-titulo">One Piece</p>
+            <img src="imagenes/one-piece-volume-113-cover-v0-ykbvuyivrzvf1.webp" alt="One Piece"
+              style="cursor: pointer;"
+              onclick="abrirModal('One Piece', 'Eiichiro Oda', '$18.99', 'Monkey D. Luffy sets sail with his pirate crew to find the ultimate treasure, the One Piece.', this.src)">
+          </div>
+
+          <div class="manga-card">
+            <p class="manga-titulo">Hunter x Hunter</p>
+            <img src="imagenes/hunter-x-hunter-volume-38-cover-theory-v0-9wqg16zw1zdd1.webp" alt="Hunter x Hunter"
+              style="cursor: pointer;"
+              onclick="abrirModal('Hunter x Hunter', 'Yoshihiro Togashi', '$8.99', 'Gon Freecss discovers his father is a famous Hunter and embarks on a dangerous journey to find him.', this.src)">
+          </div>
+
+          <div class="manga-card">
+            <p class="manga-titulo">Bleach<span style="color: rgb(0, 139, 0);"> <br>80% OFF</span></p>
+            <img src="imagenes/Bleach-74.webp" alt="Bleach" style="cursor: pointer;"
+              onclick="abrirModal('Bleach', 'Tite Kubo', '$2.99', 'High schooler Ichigo Kurosaki gains the powers of a Soul Reaper to protect humans from evil spirits.', this.src)">
+          </div>
+
+          <div class="manga-card">
+            <p class="manga-titulo">Jujutsu Kaisen</p>
+            <img src="imagenes/81eeWR2gtUL.webp" alt="Jujutsu Kaisen" style="cursor: pointer;"
+              onclick="abrirModal('Jujutsu Kaisen', 'Gege Akutami', '$6.99', 'Yuji Itadori swallows a cursed finger to save his friends and becomes wrapped up in a war of Jujutsu Sorcerers.', this.src)">
+          </div>
+
+          <div class="manga-card">
+            <p class="manga-titulo">Baki</p>
+            <img src="imagenes/baki.jpeg" alt="Baki" style="cursor: pointer;"
+              onclick="abrirModal('Baki', 'Keisuke Itagaki', '$10.99', 'Baki Hanma trains relentlessly to surpass his father, the strongest creature on Earth.', this.src)">
+          </div>
+
+          <div class="manga-card">
+            <p class="manga-titulo">JoJo's Bizarre</p>
+            <img src="imagenes/400px-Volume_139.jpg" alt="JoJo's Bizarre Adventure" style="cursor: pointer;"
+              onclick="abrirModal('JoJos Bizarre', 'Hirohiko Araki', '$19.99', 'The multi-generational story of the Joestar family using supernatural abilities to defeat dangerous foes.', this.src)">
+          </div>
+
+          <div class="manga-card">
+            <p class="manga-titulo">Dandadan</p>
+            <img src="imagenes/dandadan.jpeg" alt="Dandadan" style="cursor: pointer;"
+              onclick="abrirModal('Dandadan', 'Yukinobu Tatsu', '$12.99', 'A girl who believes in ghosts and a boy who believes in aliens team up when both turn out to be real.', this.src)">
+          </div>
+
+        </div>
+      </div>
+      <button class="carousel-btn next" onclick="moveCarousel(2)">❯</button>
+    </div>
+  </div>
+
+  <div class="box-2">
+    <h1>OFFERS:</h1><br>
+
+    <div class="offers-grid">
+      <div class="manga-card">
+        <p class="manga-titulo">Solo Leveling<span style="color: rgb(0, 139, 0);"> <br>40% OFF</span></p>
+        <img src="imagenes/solo.jpeg" alt="Solo Leveling" style="cursor: pointer;"
+          onclick="abrirModal('Solo Leveling', 'Chugong', '$11.99', 'The weakest hunter gains the unique ability to level up infinitely after surviving a deadly dungeon.', this.src)">
+      </div>
+      
+      <div class="manga-card">
+        <p class="manga-titulo">Fullmetal Alchemist<span style="color: rgb(0, 139, 0);"> <br>60% OFF</span></p>
+        <img src="imagenes/metal.jpeg" alt="Fullmetal Alchemist" style="cursor: pointer;"
+          onclick="abrirModal('Fullmetal Alchemist', 'Hiromu Arakawa', '$4.99', 'Two brothers use alchemy in search of the Philosopher\'s Stone to restore their damaged bodies.', this.src)">
+      </div>
+
+      <div class="manga-card">
+        <p class="manga-titulo">Vinland Saga<span style="color: rgb(0, 139, 0);"> <br>20% OFF</span></p>
+        <img src="imagenes/vinland.jpeg" alt="Vinland Saga" style="cursor: pointer;"
+          onclick="abrirModal('Vinland Saga', 'Makoto Yukimura', '$8.99', 'Thorfinn pursues revenge against the mercenary leader who killed his father during the Viking era.', this.src)">
+      </div>
+
+      <div class="manga-card">
+        <p class="manga-titulo">Bleach<span style="color: rgb(0, 139, 0);"> <br>80% OFF</span></p>
+        <img src="imagenes/Bleach-74.webp" alt="Bleach" style="cursor: pointer;"
+          onclick="abrirModal('Bleach', 'Tite Kubo', '$2.99', 'High schooler Ichigo Kurosaki gains the powers of a Soul Reaper to protect humans from evil spirits.', this.src)">
+      </div>
+
+      <div class="manga-card">
+        <p class="manga-titulo">Haikyuu!!<span style="color: rgb(0, 139, 0);"> <br>50% OFF</span></p>
+        <img src="imagenes/WhatsApp Image 2026-08-14 at 21.24.14.jpeg" alt="Haikyuu!!" style="cursor: pointer;"
+          onclick="abrirModal('Haikyuu!!', 'Haruichi Furudate', '$8.99', 'Shoyo Hinata strives to become a great volleyball player despite his short stature.', this.src)">
+      </div>
+    </div>
+  </div>
+
+  <!-- inicio de sesión / registro -->
+  <div id="modal-auth" class="auth-modal" onclick="if(event.target===this) cerrarAuth()">
+    <div class="auth-caja" role="dialog" aria-modal="true" aria-labelledby="auth-titulo">
+      <span class="cerrar-modal" onclick="cerrarAuth()">×</span>
+
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab activo" onclick="cambiarAuth('login')">Log in</button>
+        <button type="button" id="tab-registro" class="auth-tab" onclick="cambiarAuth('registro')">Sign up</button>
+      </div>
+
+      <!-- desbloquear -->
+      <div id="panel-login" class="auth-panel">
+        <h2 id="auth-titulo">Log in</h2>
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" placeholder="youremail@example.com" autocomplete="email">
+        <label for="login-pass">Password</label>
+        <input type="password" id="login-pass" placeholder="Your password" autocomplete="current-password">
+        <p class="auth-error" id="login-error"></p>
+        <button type="button" class="btn-carrito" onclick="iniciarSesion()">Log in</button>
+        <p class="auth-cambio">Don't have an account? <a href="#" onclick="cambiarAuth('registro'); return false;">Sign up</a></p>
+      </div>
+
+      <!-- iniciar sesion -->
+      <div id="panel-registro" class="auth-panel" style="display:none;">
+        <h2>Create account</h2>
+        <label for="reg-nombre">Username</label>
+        <input type="text" id="reg-nombre" maxlength="70" placeholder="Your name" autocomplete="off">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" maxlength="70" placeholder="youremail@example.com" autocomplete="off">
+        <label for="reg-tel">Phone</label>
+        <input type="tel" id="reg-tel" maxlength="20" placeholder="+54 223 123 4567" autocomplete="off">
+        <label for="reg-pass">Password</label>
+        <input type="password" id="reg-pass" placeholder="At least 6 characters" autocomplete="new-password">
+        <label for="reg-pass2">Repeat password</label>
+        <input type="password" id="reg-pass2" placeholder="Repeat your password" autocomplete="new-password">
+        <p class="auth-error" id="reg-error"></p>
+        <button type="button" class="btn-carrito" onclick="registrarse()">Create account</button>
+        <p class="auth-cambio">Already have an account? <a href="#" onclick="cambiarAuth('login'); return false;">Log in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="pie-contenido">
+
+      <div class="pie-columna">
+        <img src="imagenes/descarga (2).png" width="140" alt="Logo">
+        <p>Your favorite shop to find all volumes of your favorite manga series.</p>
+      </div>
+
+      <div class="pie-columna pie-nav-col">
+        <h4>Navigation</h4>
+        <div class="footer-nav-grid">
+          <a href="index.html">Home</a><br>
+          <a href="accion.html">Action/Fights</a><br>
+          <a href="misterio.html">Mystery</a><br>
+          <a href="aventura.html">Adventure</a><br>
+          <a href="deportes.html">Sports</a><br>
+          <a href="isekai.html">Isekai</a><br>
+          <a href="comedia.html">Comedy</a><br>
+          <a href="ciencia.html">Sci-Fi</a><br>
+          <a href="fantasia.html">Fantasy</a><br>
+          <a href="drama.html">Drama</a><br>
+        </div>
+      </div>
+
+      <div class="pie-columna">
+        <h4>Payment Methods</h4>
+        <div class="metodos-pago">
+          <span>💳 Visa</span>
+          <span>💳 Mastercard</span>
+          <span>💸 MercadoPago</span>
+          <span>💵 Cash</span>
+        </div>
+      </div>
+    
+      <div class="pie-columna">
+        <h4>Follow Us</h4>
+        <div class="redes-sociales">
+          <a href="#"><img src="imagenes/instagram-png.png" width="50">Instagram</a><br>
+          <a href="#"><img src="imagenes/discord-sign-logo-300x300.webp" width="50">Discord</a><br>
+          <a href="#"><img
+              src="imagenes/youtube-logo-youtube-logo-transparent-youtube-icon-transparent-free-free-png.webp"
+              width="50">Youtube</a>
+        </div>
+      </div>
+
+      <div id="modal-manga" class="modal" onclick="if(event.target===this) cerrarModal()">
+        <div class="contenido-modal">
+          <span class="cerrar-modal" onclick="cerrarModal()">×</span>
+      
+          <div class="modal-body">
+            <img src="fotos/8642182.webp" alt="Manga Cover" id="modal-img">
+            <div class="modal-info">
+              <h2 id="modal-titulo">Manga Title</h2>
+              <p><strong>Author:</strong> <span id="modal-autor">Author Name</span></p>
+              <p><strong>Price:</strong> <span id="modal-precio" class="precio">$15.00</span></p>
+              <p><strong>Synopsis:</strong> <span id="modal-descripcion">Short summary of the story and details.</span>
+              </p>
+
+              <button class="btn-carrito" onclick="agregarAlCarrito()">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <script>
+    //buscador
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('searchInput');
+
+      if (!searchInput) return;
+
+      searchInput.addEventListener('input', () => {
+        const filterValue = searchInput.value
+          .toLowerCase()
+          .replace(/[\s\-_]/g, '');
+
+        const mangaCards = document.querySelectorAll('.manga-card');
+
+        mangaCards.forEach(card => {
+          const titleElement = card.querySelector('.manga-titulo');
+          if (titleElement) {
+            const titleText = titleElement.textContent
+              .toLowerCase()
+              .replace(/[\s\-_]/g, '');
+
+            if (titleText.includes(filterValue)) {
+              card.style.setProperty('display', 'flex', 'important');
+            } else {
+              card.style.setProperty('display', 'none', 'important');
+            }
+          }
+        });
+      });
+    });
+//Carrusel
+    let currentIndex = 0;
+    const track = document.getElementById('carouselTrack');
+
+    function moveCarousel(direction) {
+      const images = track.children;
+      if (images.length === 0) return;
+
+      const imgWidth = images[0].getBoundingClientRect().width;
+      const trackStyle = window.getComputedStyle(track);
+      const gap = parseFloat(trackStyle.gap) || parseFloat(trackStyle.gridColumnGap) || 15;
+
+      const step = imgWidth + gap;
+
+      const containerWidth = track.parentElement.clientWidth;
+      const totalWidth = track.scrollWidth;
+      const maxScroll = totalWidth - containerWidth;
+      const maxIndex = Math.ceil(maxScroll / step);
+
+      currentIndex += direction;
+
+      if (currentIndex < 0) currentIndex = 0;
+      if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+      let translateX = currentIndex * step;
+
+      if (translateX > maxScroll) {
+        translateX = maxScroll;
+      }
+
+      track.style.transform = `translateX(-${translateX}px)`;
+    }
+
+//Modal de producto
+    function abrirModal(titulo, autor, precio, descripcion, imagenSrc) {
+      document.getElementById('modal-titulo').innerText = titulo;
+      document.getElementById('modal-autor').innerText = autor;
+      document.getElementById('modal-precio').innerText = precio;
+      document.getElementById('modal-descripcion').innerText = descripcion;
+      document.getElementById('modal-img').src = imagenSrc;
+
+      document.getElementById('modal-manga').style.display = 'flex';
+    }
+
+    function cerrarModal() {
+      document.getElementById('modal-manga').style.display = 'none';
+    }
+
+    //Carrito
+    let carrito = (JSON.parse(localStorage.getItem('keymanga_carrito')) || [])
+      .map(item => ({ ...item, cantidad: item.cantidad || 1 }));
+
+    function guardarCarrito() {
+      localStorage.setItem('keymanga_carrito', JSON.stringify(carrito));
+      actualizarVistaCarrito();
+    }
+
+    function toggleCarrito() {
+      const dropdown = document.getElementById('cartDropdown');
+      dropdown.classList.toggle('abierto');
+    }
+
+    function agregarAlCarrito() {
+      const titulo = document.getElementById('modal-titulo').innerText;
+      const precioTexto = document.getElementById('modal-precio').innerText;
+      const imagen = document.getElementById('modal-img').src;
+      const precioNumero = parseFloat(precioTexto.replace(/[^0-9.]/g, '')) || 0;
+
+      const existente = carrito.find(item => item.titulo === titulo);
+
+      if (existente) {
+        existente.cantidad++;
+      } else {
+        carrito.push({
+          titulo: titulo,
+          precioTexto: precioTexto,
+          precioNumero: precioNumero,
+          imagen: imagen,
+          cantidad: 1
+        });
+      }
+
+      guardarCarrito();
+      cerrarModal();
+    }
+
+    function quitarDelCarrito(index) {
+      if (carrito[index].cantidad > 1) {
+        carrito[index].cantidad--;
+      } else {
+        carrito.splice(index, 1);
+      }
+      guardarCarrito();
+    }
+
+    function actualizarVistaCarrito() {
+      const contador = document.getElementById('cartCount');
+      const lista = document.getElementById('cartItemsLista');
+      const footer = document.getElementById('cartFooter');
+      const totalSpan = document.getElementById('cartTotalPrecio');
+
+      contador.innerText = carrito.reduce((suma, item) => suma + item.cantidad, 0);
+
+      if (carrito.length === 0) {
+        lista.innerHTML = '<p class="cart-vacio">Your cart is empty.</p>';
+        footer.style.display = 'none';
+        return;
+      }
+
+      lista.innerHTML = '';
+      let total = 0;
+
+      carrito.forEach((item, index) => {
+        total += item.precioNumero * item.cantidad;
+        lista.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.imagen}" alt="${item.titulo}">
+            <div class="cart-item-info">
+              <p class="cart-item-titulo">${item.titulo}</p>
+              <p class="cart-item-precio">${item.precioTexto}${item.cantidad > 1 ? ' × ' + item.cantidad : ''}</p>
+            </div>
+            <button type="button" class="btn-quitar-item" title="Remove one" onclick="quitarDelCarrito(${index})">X</button>
+          </div>
+        `;
+      });
+
+      totalSpan.innerText = '$' + total.toFixed(2);
+      footer.style.display = 'block';
+    }
+
+    async function finalizarCompra() {
+  if (!usuarioSesion) {
+    abrirAuth('login');
+    return;
+  }
+
+  const items = carrito.flatMap(i => Array(i.cantidad).fill({ titulo: i.titulo, precio: i.precioNumero }));
+  const r = await pedir('/comprar', { items });
+
+  if (!r.ok) {
+    alert(r.mensaje);
+    return;
+  }
+ ///////////////////////////////////////////////finalizacion////////////////////////////////////////////////////////////////////////////////// 
+  carrito = [];
+  localStorage.removeItem('keymanga_carrito');
+  document.getElementById('cartCount').innerText = '0';
+  document.getElementById('cartFooter').style.display = 'none';
+  document.getElementById('cartItemsLista').innerHTML =
+    '<p class="cart-mensaje-gracias">Thank you for your purchase! 🎉</p>';
+
+  setTimeout(() => {
+    document.getElementById('cartDropdown').classList.remove('abierto');
+    actualizarVistaCarrito();
+  }, 2500);
+}
+
+    document.addEventListener('DOMContentLoaded', actualizarVistaCarrito);
+
+    /* ===== Log in / Sign up (conectado al servidor con fetch) ===== */
+    let usuarioSesion = null;
+
+    async function pedir(url, datos) {
+      try {
+        const r = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos || {})
+        });  
+        const d = await r.json();
+        return { ok: r.ok, ...d };
+      } catch (e) {
+        return { ok: false, mensaje: 'Could not connect to the server.' };
+      }
+    }
+    async function cargarSesion() {
+      try {
+        const r = await fetch('/sesion');
+        const d = await r.json();
+        usuarioSesion = d.usuario || null;
+      } catch (e) {
+        usuarioSesion = null;
+      }
+      actualizarBotonCuenta();
+    }
+    function actualizarBotonCuenta() {
+      const btn = document.getElementById('btnCuenta');
+      if (usuarioSesion) {
+        btn.textContent = usuarioSesion.nombre + ' (Log out)';
+        btn.onclick = cerrarSesion;
+      } else {
+        btn.textContent = 'Log in';
+        btn.onclick = () => abrirAuth('login');
+      }
+    }
+    function limpiarAuth() {
+      ['reg-nombre', 'reg-email', 'reg-tel', 'reg-pass', 'reg-pass2', 'login-email', 'login-pass']
+        .forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('login-error').textContent = '';
+      document.getElementById('reg-error').textContent = '';
+    }
+    function abrirAuth(modo) {
+      limpiarAuth();
+      cambiarAuth(modo || 'login');
+      document.getElementById('modal-auth').style.display = 'flex';
+    }
+    function cerrarAuth() {
+      document.getElementById('modal-auth').style.display = 'none';
+      document.getElementById('login-error').textContent = '';
+      document.getElementById('reg-error').textContent = '';
+    }
+    function cambiarAuth(modo) {
+      const login = modo === 'login';
+      document.getElementById('panel-login').style.display = login ? 'block' : 'none';
+      document.getElementById('panel-registro').style.display = login ? 'none' : 'block';
+      document.getElementById('tab-login').classList.toggle('activo', login);
+      document.getElementById('tab-registro').classList.toggle('activo', !login);
+    }
+    async function registrarse() {
+      const nombre = document.getElementById('reg-nombre').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const telefono = document.getElementById('reg-tel').value.trim();
+      const pass = document.getElementById('reg-pass').value;
+      const pass2 = document.getElementById('reg-pass2').value;
+      const error = document.getElementById('reg-error');
+
+      if (!nombre || !email || !telefono || !pass) { error.textContent = 'Please fill in all fields.'; return; }
+      if (!/^\S+@\S+\.\S+$/.test(email)) { error.textContent = 'Please enter a valid email.'; return; }
+      if (!/^[0-9+()\s-]+$/.test(telefono) || telefono.replace(/\D/g, '').length < 7 || telefono.replace(/\D/g, '').length > 15) {
+        error.textContent = 'Please enter a valid phone number.'; return;
+      }
+      if (pass.length < 6) { error.textContent = 'Password must be at least 6 characters.'; return; }
+      if (pass !== pass2) { error.textContent = 'Passwords do not match.'; return; }
+
+      const r = await pedir('/registro', { nombre, email, telefono, password: pass });
+      if (!r.ok) { error.textContent = r.mensaje; return; }
+
+      usuarioSesion = r.usuario;
+      limpiarAuth();
+      cerrarAuth();
+      actualizarBotonCuenta();
+    }
+    async function iniciarSesion() {
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-pass').value;
+      const error = document.getElementById('login-error');
+
+      const r = await pedir('/login', { email, password: pass });
+      if (!r.ok) { error.textContent = r.mensaje; return; }
+
+      usuarioSesion = r.usuario;
+      limpiarAuth();
+      cerrarAuth();
+      actualizarBotonCuenta();
+    }
+    async function cerrarSesion() {
+      await pedir('/logout');
+      usuarioSesion = null;
+      limpiarAuth();
+      actualizarBotonCuenta();
+    }
+    document.addEventListener('DOMContentLoaded', cargarSesion);
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>
